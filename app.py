@@ -11,7 +11,7 @@ from enhancement.super_resolution import enhance_resolution
 from enhancement.sharpen import sharpen_image
 from enhancement.background_remove import remove_background
 from enhancement.hdr_filter import hdr_filter
-from enhancement.face_enhance import enhance_face
+# from enhancement.face_enhance import enhance_face
 
 app = FastAPI()
 
@@ -151,19 +151,19 @@ async def apply_hdr_filter(file: UploadFile = File(...)):
         media_type="image/jpeg"
     )
 
-@app.post("/face-enhance/")
-async def face_enhance(file: UploadFile = File(...)):
-    contents = await file.read()
+# @app.post("/face-enhance/")
+# async def face_enhance(file: UploadFile = File(...)):
+#     contents = await file.read()
 
-    np_arr = np.frombuffer(contents, np.uint8)
+#     np_arr = np.frombuffer(contents, np.uint8)
 
-    image = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+#     image = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
 
-    output = enhance_face(image)
+#     output = enhance_face(image)
 
-    _, encoded_img = cv2.imencode(".jpg", output)
+#     _, encoded_img = cv2.imencode(".jpg", output)
 
-    return Response(
-        content=encoded_img.tobytes(),
-        media_type="image/jpeg"
-    )
+#     return Response(
+#         content=encoded_img.tobytes(),
+#         media_type="image/jpeg"
+#     )
