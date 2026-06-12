@@ -1,0 +1,16 @@
+venv/
+.venv/
+
+__pycache__/
+*.pyc
+
+.vscode/
+
+.env
+.env.local
+
+enhancement/weights/
+gfpgan/weights/
+
+.DS_Store
+Thumbs.db
